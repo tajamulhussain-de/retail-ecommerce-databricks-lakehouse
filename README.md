@@ -420,7 +420,6 @@ business_requirements.md	Business objectives and requirements
 data_dictionary.md	Table definitions and column descriptions
 
 ⸻
-
 🗂️ Repository Structure
 
 retail-ecommerce-databricks-lakehouse/
