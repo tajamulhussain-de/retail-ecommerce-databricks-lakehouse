@@ -420,8 +420,9 @@ business_requirements.md	Business objectives and requirements
 data_dictionary.md	Table definitions and column descriptions
 
 ⸻
-🗂️ Repository Structure
+## 🗂️ Repository Structure
 
+```text
 retail-ecommerce-databricks-lakehouse/
 │
 ├── README.md
@@ -451,6 +452,7 @@ retail-ecommerce-databricks-lakehouse/
     ├── architecture.md
     ├── data_dictionary.md
     └── business_requirements.md
+```
 
 ⸻
 
