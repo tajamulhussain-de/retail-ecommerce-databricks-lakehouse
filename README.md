@@ -83,7 +83,7 @@ The platform uses a layered architecture to separate raw data ingestion, data cl
 </p>
 
 High-Level Architecture
-
+```mermaid
 flowchart LR
     A["Retail Source Data<br/>Customers | Products | Orders<br/>Order Items | Payments | Deliveries"]
     B["Raw CSV<br/>Datasets"]
@@ -112,7 +112,7 @@ flowchart LR
     class E,F gold
     class G analytics
     class H platform
-
+```
 Architecture Layers
 
 Layer	Responsibility	Storage
@@ -142,6 +142,7 @@ Version Control	Git, GitHub
 The platform processes six synthetic retail datasets.
 
 Dataset	Format	Initial Records
+
 Customers	CSV	1,005
 Products	CSV	500
 Orders	CSV	10,000
@@ -188,11 +189,38 @@ Implementation Includes
 
 Bronze Metadata Columns
 
-Metadata Column	Description
-_source_file	Original source file path
-_ingestion_timestamp	Data ingestion timestamp
-_batch_id	Unique ingestion batch identifier
-_source_system	Source system identifier
+<h3>Bronze Metadata Columns</h3>
+
+<table>
+<tr>
+<td width="50%">
+
+<strong>_source_file</strong><br>
+Original source file path.
+
+</td>
+<td width="50%">
+
+<strong>_ingestion_timestamp</strong><br>
+Data ingestion timestamp.
+
+</td>
+</tr>
+<tr>
+<td>
+
+<strong>_batch_id</strong><br>
+Unique ingestion batch identifier.
+
+</td>
+<td>
+
+<strong>_source_system</strong><br>
+Source system identifier.
+
+</td>
+</tr>
+</table>
 
 ⸻
 
