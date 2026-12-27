@@ -85,25 +85,34 @@ The platform uses a layered architecture to separate raw data ingestion, data cl
 ## High-Level Architecture
 
 ```mermaid
-flowchart TB
+flowchart LR
     A["Retail Source Data<br/>Customers | Products | Orders<br/>Order Items | Payments | Deliveries"]
-    A --> B["Raw CSV Datasets"]
-    B --> C["Bronze Layer<br/>Raw Delta Tables"]
-    C --> D["Silver Layer<br/>Cleansed Delta Tables"]
-    D --> E["Gold Layer<br/>Business Aggregations"]
-    D --> F["Gold Layer<br/>Kimball Star Schema"]
-    E --> G["Business Analytics<br/>& Reporting"]
-    F --> G
-    H["Unity Catalog<br/>Data Governance"] -.-> C
+    B["Raw CSV<br/>Datasets"]
+    C["Bronze Layer<br/>Raw Delta Tables"]
+    D["Silver Layer<br/>Cleansed Delta Tables"]
+
+    E["Gold Layer<br/>Business Aggregations"]
+    F["Gold Layer<br/>Kimball Star Schema"]
+    G["Business Analytics<br/>& Reporting"]
+
+    H["Unity Catalog<br/>Data Governance"]
+
+    A --> B --> C --> D
+    D --> E --> G
+    D --> F --> G
+
+    H -.-> C
     H -.-> D
     H -.-> E
     H -.-> F
+
     classDef source fill:#eaf2f8,stroke:#2874a6,color:#154360
     classDef bronze fill:#fdebd0,stroke:#ca6f1e,color:#784212
     classDef silver fill:#e5e7e9,stroke:#717d7e,color:#273746
     classDef gold fill:#fcf3cf,stroke:#b7950b,color:#7d6608
     classDef analytics fill:#e8f8f5,stroke:#148f77,color:#0e6251
     classDef platform fill:#ebdef0,stroke:#884ea0,color:#512e5f
+
     class A,B source
     class C bronze
     class D silver
@@ -183,10 +192,10 @@ Responsible for ingesting raw retail datasets into Bronze Delta tables.
 ## Bronze metadata columns:
 
 Column	Description
-_source_file	Original source file path
-_ingestion_timestamp	Data ingestion timestamp
-_batch_id	Unique ingestion batch identifier
-_source_system	Source system identifier
+`_source_file	Original source file path
+`_ingestion_timestamp	Data ingestion timestamp
+`_batch_id	Unique ingestion batch identifier
+`_source_system	Source system identifier
 
 2. Silver Layer – Data Cleansing
 
