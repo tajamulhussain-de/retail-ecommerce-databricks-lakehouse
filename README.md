@@ -1,6 +1,6 @@
-# Retail & E-Commerce Databricks Lakehouse
+Retail & E-Commerce Databricks Lakehouse
 
-## End-to-End Retail Data Engineering Platform
+End-to-End Retail Data Engineering Platform
 
 An end-to-end retail and e-commerce data engineering platform built using Azure Databricks, PySpark, Delta Lake, Unity Catalog, and Medallion Architecture.
 
@@ -15,7 +15,7 @@ An end-to-end retail and e-commerce data engineering platform built using Azure 
 
 ⸻
 
-## Table of Contents
+Table of Contents
 
 1. Project Overview
 2. Architecture
@@ -38,20 +38,20 @@ An end-to-end retail and e-commerce data engineering platform built using Azure 
 
 ⸻
 
-## Project Overview
+1. Project Overview
 
 This project demonstrates an end-to-end Retail & E-Commerce Lakehouse platform built using Azure Databricks, PySpark, Delta Lake, and Unity Catalog.
 
 It implements a complete data engineering pipeline that ingests multiple retail datasets, applies data cleansing and transformation rules, creates business-level aggregations, and builds analytical data models.
 
-## The solution follows the Medallion Architecture:
+The solution follows the Medallion Architecture:
 
 Bronze → Silver → Gold
 
 The platform processes six synthetic retail datasets covering customers, products, orders, order items, payments, and deliveries.
 
 The objective is to demonstrate how raw e-commerce data can be transformed into structured, reliable, and analytics-ready datasets.
-reta
+
 Key Capabilities
 
 * Multi-dataset CSV ingestion.
@@ -72,7 +72,7 @@ Key Capabilities
 
 ⸻
 
-## Architecture
+2. Architecture
 
 The platform uses a layered architecture to separate raw data ingestion, data cleansing, and business-ready analytical datasets.
 
@@ -82,54 +82,47 @@ The platform uses a layered architecture to separate raw data ingestion, data cl
        width="100%">
 </p>
 
-## High-Level Architecture
+High-Level Architecture
 
-```mermaid
 flowchart LR
     A["Retail Source Data<br/>Customers | Products | Orders<br/>Order Items | Payments | Deliveries"]
     B["Raw CSV<br/>Datasets"]
     C["Bronze Layer<br/>Raw Delta Tables"]
     D["Silver Layer<br/>Cleansed Delta Tables"]
-
     E["Gold Layer<br/>Business Aggregations"]
     F["Gold Layer<br/>Kimball Star Schema"]
     G["Business Analytics<br/>& Reporting"]
-
     H["Unity Catalog<br/>Data Governance"]
-
     A --> B --> C --> D
     D --> E --> G
     D --> F --> G
-
     H -.-> C
     H -.-> D
     H -.-> E
     H -.-> F
-
     classDef source fill:#eaf2f8,stroke:#2874a6,color:#154360
     classDef bronze fill:#fdebd0,stroke:#ca6f1e,color:#784212
     classDef silver fill:#e5e7e9,stroke:#717d7e,color:#273746
     classDef gold fill:#fcf3cf,stroke:#b7950b,color:#7d6608
     classDef analytics fill:#e8f8f5,stroke:#148f77,color:#0e6251
     classDef platform fill:#ebdef0,stroke:#884ea0,color:#512e5f
-
     class A,B source
     class C bronze
     class D silver
     class E,F gold
     class G analytics
     class H platform
-```
-## Architecture Layers
+
+Architecture Layers
 
 Layer	Responsibility	Storage
-Bronze	Raw ingestion and ingestion metadata	Delta Tables
-Silver	Data cleansing, standardization and transformations	Delta Tables
+Bronze	Raw data ingestion and ingestion metadata	Delta Tables
+Silver	Data cleansing, standardization, and transformations	Delta Tables
 Gold	Business aggregations and dimensional models	Delta Tables
 
 ⸻
 
-## Technology Stack
+3. Technology Stack
 
 Category	Technology
 Cloud Data Platform	Databricks Free Edition
@@ -144,22 +137,22 @@ Version Control	Git, GitHub
 
 ⸻
 
-## Source Datasets
+4. Source Datasets
 
 The platform processes six synthetic retail datasets.
 
 Dataset	Format	Initial Records
-Customers	CSV	1,000
+Customers	CSV	1,005
 Products	CSV	500
 Orders	CSV	10,000
 Order Items	CSV	24,966
 Payments	CSV	10,000
 Deliveries	CSV	10,000
-Total		46,466
+Total		46,471
 
-Sample datasets include deliberately introduced data-quality issues to demonstrate data cleansing and business-rule enforcement.
+The customer dataset contains 1,000 original records and five deliberately introduced duplicate records.
 
-## Sample Data Quality Scenarios
+Sample Data Quality Scenarios
 
 * Duplicate customer records.
 * Missing customer email addresses.
@@ -171,13 +164,17 @@ Sample datasets include deliberately introduced data-quality issues to demonstra
 
 ⸻
 
-## Project Implementation
+5. Project Implementation
 
-1. Bronze Layer – Data Ingestion
+The project implements an end-to-end data pipeline across three Medallion layers.
+
+⸻
+
+6. Bronze Layer – Data Ingestion
 
 Responsible for ingesting raw retail datasets into Bronze Delta tables.
 
-## Implementation includes:
+Implementation Includes
 
 * Ingestion of six CSV datasets.
 * Explicit source schema definitions.
@@ -189,19 +186,21 @@ Responsible for ingesting raw retail datasets into Bronze Delta tables.
 * Source system identification.
 * Reusable ingestion function.
 
-## Bronze metadata columns:
+Bronze Metadata Columns
 
-Column	Description
-`_source_file	Original source file path
-`_ingestion_timestamp	Data ingestion timestamp
-`_batch_id	Unique ingestion batch identifier
-`_source_system	Source system identifier
+Metadata Column	Description
+_source_file	Original source file path
+_ingestion_timestamp	Data ingestion timestamp
+_batch_id	Unique ingestion batch identifier
+_source_system	Source system identifier
 
-2. Silver Layer – Data Cleansing
+⸻
+
+7. Silver Layer – Data Cleansing
 
 Transforms raw Bronze datasets into standardized and structured Silver tables.
 
-## Implementation includes:
+Implementation Includes
 
 * Data type conversions.
 * Duplicate record removal.
@@ -214,7 +213,7 @@ Transforms raw Bronze datasets into standardized and structured Silver tables.
 * Payment method standardization.
 * Derived order item amount calculation.
 
-Silver Layer – Tables
+Silver Layer Tables
 
 Silver Table	Description
 customers	Cleansed customer information
@@ -224,7 +223,9 @@ order_items	Standardized order line items
 payments	Cleansed payment transactions
 deliveries	Standardized delivery information
 
-Gold Layer – Business Transformations
+⸻
+
+8. Gold Layer – Business Aggregations
 
 Creates four business-ready aggregate tables for retail analytics.
 
@@ -240,39 +241,39 @@ Business Aggregation Details
 
 1. Customer Purchase Summary
 
-* Total orders per customer
-* Total customer spending
-* Average order value
-* First and last order dates
+* Total orders per customer.
+* Total customer spending.
+* Average order value.
+* First and last order dates.
 
 2. Product Sales Summary
 
-* Total units sold
-* Total sales revenue
-* Number of orders
-* Average selling price
-* Product category and brand
+* Total units sold.
+* Total sales revenue.
+* Number of orders.
+* Average selling price.
+* Product category and brand.
 
 3. Monthly Sales Summary
 
-* Monthly order count
-* Total revenue
-* Average order value
-* Completed orders
-* Cancelled orders
-* Returned orders
+* Monthly order count.
+* Total revenue.
+* Average order value.
+* Completed orders.
+* Cancelled orders.
+* Returned orders.
 
 4. Delivery Performance
 
-* Total deliveries
-* Delivery status
-* Average delivery time
-* Minimum and maximum delivery time
-* Shipping provider performance
+* Total deliveries.
+* Delivery status.
+* Average delivery time.
+* Minimum and maximum delivery time.
+* Shipping provider performance.
 
 ⸻
 
-Dimensional Modeling
+9. Dimensional Modeling
 
 Implements a Kimball-style Star Schema to support analytical reporting and business intelligence.
 
@@ -293,19 +294,19 @@ fact_payments	One row per payment	Payment transaction information
 
 Dimensional Modeling Features
 
-* Surrogate key generation
-* Business key preservation
-* Fact-to-dimension relationships
-* Defined fact table grain
-* Date dimension attributes
-* Delta Lake-based dimensional storage
+* Surrogate key generation.
+* Business key preservation.
+* Fact-to-dimension relationships.
+* Defined fact table grain.
+* Date dimension attributes.
+* Delta Lake-based dimensional storage.
 
 ⸻
 
-Notebook Execution Sequence
+10. Notebook Execution Sequence
 
 Notebook	Description
-00_environment_setup	Catalog, schemas and volume setup
+00_environment_setup	Catalog, schemas, and volume setup
 01_generate_sample_data	Generate synthetic retail datasets
 02_bronze_ingestion	Ingest source data into Bronze
 03_silver_cleansing	Cleanse and standardize Silver data
@@ -318,7 +319,7 @@ Execute the remaining notebooks sequentially.
 
 ⸻
 
-Project Results
+11. Project Results
 
 Bronze Layer
 
@@ -341,14 +342,14 @@ The Silver layer applies deduplication, data standardization, type conversion, a
 
 Expected Processing Results:
 
-`Dataset	Bronze Records	Silver Records
-`Customers	1,005	1,000
-`Products	500	495
-`Orders	10,000	10,000
-`Order Items	24,966	24,966
-`Payments	10,000	10,000
-`Deliveries	10,000	10,000
-`Total	46,471	46,461
+Dataset	Bronze Records	Silver Records
+Customers	1,005	1,000
+Products	500	495
+Orders	10,000	10,000
+Order Items	24,966	24,966
+Payments	10,000	10,000
+Deliveries	10,000	10,000
+Total	46,471	46,461
 
 The record differences reflect duplicate customer removal and filtering of products with invalid prices.
 
@@ -359,54 +360,54 @@ The Gold layer provides four business aggregation tables and a dimensional model
 Business Aggregation Tables
 
 Gold Table	Description
-`customer_purchase_summary	Customer-level purchase analytics
-`product_sales_summary	Product-level sales analytics
-`monthly_sales_summary	Monthly revenue and order trends
-`delivery_performance	Delivery performance analytics
+customer_purchase_summary	Customer-level purchase analytics
+product_sales_summary	Product-level sales analytics
+monthly_sales_summary	Monthly revenue and order trends
+delivery_performance	Delivery performance analytics
 
 Dimension Tables
 
 Dimension Table	Description
-`dim_customer	Customer dimension
-`dim_product	Product dimension
-`dim_date	Date dimension
-`dim_payment	Payment dimension
+dim_customer	Customer dimension
+dim_product	Product dimension
+dim_date	Date dimension
+dim_payment	Payment dimension
 
 Fact Tables
 
-`Fact Table	Description
-`fact_orders	Order transactions
-`fact_order_items	Order item transactions
-`fact_payments	Payment transactions
+Fact Table	Description
+fact_orders	Order transactions
+fact_order_items	Order item transactions
+fact_payments	Payment transactions
 
 ⸻
 
-Business Use Cases
+12. Business Use Cases
 
 The platform supports common retail and e-commerce analytical requirements.
 
 Business Area	Analytical Use Case
-`Customer Analytics	Identify high-value customers
-`Sales Analytics	Analyze revenue and order trends
-`Product Analytics	Identify top-performing products
-`Revenue Analytics	Understand monthly sales performance
-`Payment Analytics	Analyze payment methods and statuses
-`Logistics Analytics	Monitor delivery performance
+Customer Analytics	Identify high-value customers
+Sales Analytics	Analyze revenue and order trends
+Product Analytics	Identify top-performing products
+Revenue Analytics	Understand monthly sales performance
+Payment Analytics	Analyze payment methods and statuses
+Logistics Analytics	Monitor delivery performance
+
 ⸻
 
-## Documentation
+13. Documentation
 
 Detailed project documentation:
 
-`Document	Description
-`Architecture Documentation	Platform architecture and processing layers
-`Business Requirements	Business objectives and requirements
-`Data Dictionary	Table definitions and column descriptions
+Document	Description
+architecture.md	Platform architecture and processing layers
+business_requirements.md	Business objectives and requirements
+data_dictionary.md	Table definitions and column descriptions
 
 ⸻
 
-```
-Repository Structure
+14. Repository Structure
 
 retail-ecommerce-databricks-lakehouse/
 │
@@ -437,10 +438,10 @@ retail-ecommerce-databricks-lakehouse/
     ├── architecture.md
     ├── data_dictionary.md
     └── business_requirements.md
-```
+
 ⸻
 
-## Setup and Execution
+15. Setup and Execution
 
 Prerequisites
 
@@ -448,7 +449,7 @@ Prerequisites
 * GitHub account.
 * Basic knowledge of Python, PySpark, and Spark SQL.
 
-## Execution Steps
+Execution Steps
 
 1. Clone the repository.
 2. Import the notebooks into your Databricks workspace.
@@ -459,11 +460,11 @@ Prerequisites
 7. Execute 04_gold_aggregations.
 8. Execute 05_gold_star_schema.
 
-## Unity Catalog Configuration
+Unity Catalog Configuration
 
 The project uses the following Unity Catalog catalog:
 
-retail_lakehouse
+Catalog: retail_lakehouse
 
 Schemas:
 
@@ -471,13 +472,13 @@ Schemas:
 * silver
 * gold
 
-Raw datasets are stored in:
+Raw Dataset Volume:
 
 retail_lakehouse.bronze.raw_data
 
 ⸻
 
-## Current Limitations
+16. Current Limitations
 
 * Uses synthetic retail datasets.
 * Raw data ingestion uses CSV files.
@@ -492,7 +493,7 @@ retail_lakehouse.bronze.raw_data
 
 ⸻
 
-## Future Enhancements
+17. Future Enhancements
 
 * Implement Auto Loader for scalable data ingestion.
 * Introduce incremental processing using Delta Lake MERGE.
@@ -506,7 +507,7 @@ retail_lakehouse.bronze.raw_data
 
 ⸻
 
-## Project Information
+18. Project Information
 
 Attribute	Details
 Project	Retail & E-Commerce Databricks Lakehouse
