@@ -392,26 +392,25 @@ The Gold layer provides four business aggregation tables and a dimensional model
 
 Business Aggregation Tables
 
-Gold Table	Description
-customer_purchase_summary	Customer-level purchase analytics
-product_sales_summary	Product-level sales analytics
-monthly_sales_summary	Monthly revenue and order trends
-delivery_performance	Delivery performance analytics
+## 📊 Gold Aggregation Tables
 
-Dimension Tables
+- **customer_purchase_summary:** Customer-level purchase analytics.
+- **product_sales_summary:** Product-level sales analytics.
+- **monthly_sales_summary:** Monthly revenue and order trends.
+- **delivery_performance:** Delivery performance analytics.
 
-Dimension         Table	Description
-* dim_customer	  Customer dimension
-* dim_product	    Product dimension
-* dim_date	      Date dimension
-* dim_payment	    Payment dimension
+## 📐 Dimension Tables
 
-Fact Tables
+- **dim_customer:** Stores customer information.
+- **dim_product:** Stores product information.
+- **dim_date:** Stores date-related attributes.
+- **dim_payment:** Stores payment method information.
 
-Fact Table	Description
-fact_orders	Order transactions
-fact_order_items	Order item transactions
-fact_payments	Payment transactions
+## ⭐ Fact Tables
+
+- **fact_orders:** Stores order transaction details.
+- **fact_order_items:** Stores individual order item transaction details.
+- **fact_payments:** Stores payment transaction details.
 
 ⸻
 
@@ -419,24 +418,46 @@ fact_payments	Payment transactions
 
 The platform supports common retail and e-commerce analytical requirements.
 
-Business Area	Analytical Use Case
-Customer Analytics	Identify high-value customers
-Sales Analytics	Analyze revenue and order trends
-Product Analytics	Identify top-performing products
-Revenue Analytics	Understand monthly sales performance
-Payment Analytics	Analyze payment methods and statuses
-Logistics Analytics	Monitor delivery performance
+1. Customer Analytics
+
+* Identify high-value customers.
+* Understand customer purchasing behavior.
+
+2. Sales Analytics
+
+* Analyze revenue and order trends.
+* Track sales performance.
+
+3. Product Analytics
+
+* Identify top-performing products.
+* Analyze product sales and demand.
+
+4. Revenue Analytics
+
+* Understand monthly sales performance.
+* Track revenue trends.
+
+5. Payment Analytics
+
+* Analyze payment methods and statuses.
+* Understand payment transaction patterns.
+
+6. Logistics Analytics
+
+* Monitor delivery performance.
+* Analyze shipping provider performance.
 
 ⸻
 
-📚 Documentation
+📚 Project Documentation
 
-Detailed project documentation:
-
-Document	Description
-architecture.md	Platform architecture and processing layers
-business_requirements.md	Business objectives and requirements
-data_dictionary.md	Table definitions and column descriptions
+* architecture.md
+    Platform architecture and processing layers.
+* business_requirements.md
+    Business objectives and requirements.
+* data_dictionary.md
+    Table definitions and column descriptions.
 
 ⸻
 ## 🗂️ Repository Structure
