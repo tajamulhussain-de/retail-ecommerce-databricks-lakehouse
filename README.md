@@ -1,4 +1,4 @@
-Retail & E-Commerce Databricks Lakehouse
+🛒 Retail & E-Commerce Databricks Lakehouse
 
 End-to-End Retail Data Engineering Platform
 
@@ -15,18 +15,18 @@ An end-to-end retail and e-commerce data engineering platform built using Azure 
 
 ⸻
 
-Table of Contents
+📑 Table of Contents
 
 1. Project Overview
 2. Architecture
 3. Technology Stack
 4. Source Datasets
 5. Project Implementation
-6. Bronze Layer – Data Ingestion
-7. Silver Layer – Data Cleansing
-8. Gold Layer – Business Aggregations
+6. Bronze Layer
+7. Silver Layer
+8. Gold Layer
 9. Dimensional Modeling
-10. Notebook Execution Sequence
+10. Notebook Execution
 11. Project Results
 12. Business Use Cases
 13. Documentation
@@ -38,17 +38,26 @@ Table of Contents
 
 ⸻
 
-1. Project Overview
+🎯 Project Overview
 
-This project demonstrates an end-to-end Retail & E-Commerce Lakehouse platform built using Azure Databricks, PySpark, Delta Lake, and Unity Catalog.
+This project demonstrates an end-to-end Retail & E-Commerce Lakehouse built using Azure Databricks, PySpark, Delta Lake, and Unity Catalog.
 
 It implements a complete data engineering pipeline that ingests multiple retail datasets, applies data cleansing and transformation rules, creates business-level aggregations, and builds analytical data models.
 
 The solution follows the Medallion Architecture:
 
-Bronze → Silver → Gold
+<p align="center">
+  <b>Bronze → Silver → Gold</b>
+</p>
 
-The platform processes six synthetic retail datasets covering customers, products, orders, order items, payments, and deliveries.
+The platform processes six synthetic retail datasets covering:
+
+* Customers
+* Products
+* Orders
+* Order Items
+* Payments
+* Deliveries
 
 The objective is to demonstrate how raw e-commerce data can be transformed into structured, reliable, and analytics-ready datasets.
 
@@ -59,20 +68,17 @@ Key Capabilities
 * Medallion Architecture implementation.
 * Delta Lake storage and transformations.
 * Unity Catalog-based data governance.
-* Reusable ingestion logic.
 * Batch ID and ingestion metadata tracking.
 * Data cleansing and standardization.
 * Duplicate record handling.
 * Business-level data aggregations.
 * Kimball-style dimensional modeling.
-* Customer purchase analysis.
-* Product sales analysis.
-* Monthly revenue analysis.
-* Delivery performance reporting.
+* Customer purchase and product sales analysis.
+* Monthly revenue and delivery performance reporting.
 
 ⸻
 
-2. Architecture
+🏗️ Architecture
 
 The platform uses a layered architecture to separate raw data ingestion, data cleansing, and business-ready analytical datasets.
 
@@ -83,10 +89,10 @@ The platform uses a layered architecture to separate raw data ingestion, data cl
 </p>
 
 High-Level Architecture
-```mermaid
+
 flowchart LR
     A["Retail Source Data<br/>Customers | Products | Orders<br/>Order Items | Payments | Deliveries"]
-    B["Raw CSV<br/>Datasets"]
+    B["Raw CSV Datasets"]
     C["Bronze Layer<br/>Raw Delta Tables"]
     D["Silver Layer<br/>Cleansed Delta Tables"]
     E["Gold Layer<br/>Business Aggregations"]
@@ -112,7 +118,7 @@ flowchart LR
     class E,F gold
     class G analytics
     class H platform
-```
+
 Architecture Layers
 
 Layer	Responsibility	Storage
@@ -122,11 +128,11 @@ Gold	Business aggregations and dimensional models	Delta Tables
 
 ⸻
 
-3. Technology Stack
+🛠️ Technology Stack
 
 Category	Technology
 Cloud Data Platform	Databricks Free Edition
-Programming	Python
+Programming Language	Python
 Distributed Processing	PySpark, Apache Spark
 Query Language	Spark SQL
 Storage Format	Delta Lake
@@ -137,23 +143,28 @@ Version Control	Git, GitHub
 
 ⸻
 
-4. Source Datasets
+📂 Source Datasets
 
 The platform processes six synthetic retail datasets.
 
-Dataset	Format	Initial Records
+Dataset Summary
 
-Customers	CSV	1,005
-Products	CSV	500
-Orders	CSV	10,000
-Order Items	CSV	24,966
-Payments	CSV	10,000
-Deliveries	CSV	10,000
-Total		46,471
+* Customers: 1,005 records
+* Products: 500 records
+* Orders: 10,000 records
+* Order Items: 24,966 records
+* Payments: 10,000 records
+* Deliveries: 10,000 records
+
+<p align="center">
+  <b>6 Datasets | 46,471 Records | CSV Format</b>
+</p>
 
 The customer dataset contains 1,000 original records and five deliberately introduced duplicate records.
 
 Sample Data Quality Scenarios
+
+The source datasets include deliberately introduced data-quality issues:
 
 * Duplicate customer records.
 * Missing customer email addresses.
@@ -163,19 +174,19 @@ Sample Data Quality Scenarios
 * Missing payment methods.
 * Missing delivery dates.
 
+These scenarios demonstrate data cleansing and business-rule enforcement across the pipeline.
+
 ⸻
 
-5. Project Implementation
+⚙️ Project Implementation
 
 The project implements an end-to-end data pipeline across three Medallion layers.
 
-⸻
-
-6. Bronze Layer – Data Ingestion
+🥉 Bronze Layer – Data Ingestion
 
 Responsible for ingesting raw retail datasets into Bronze Delta tables.
 
-Implementation Includes
+Implementation Includes:
 
 * Ingestion of six CSV datasets.
 * Explicit source schema definitions.
@@ -189,46 +200,21 @@ Implementation Includes
 
 Bronze Metadata Columns
 
-<h3>Bronze Metadata Columns</h3>
+Metadata Column	Description
+_source_file	Original source file path
+_ingestion_timestamp	Data ingestion timestamp
+_batch_id	Unique ingestion batch identifier
+_source_system	Source system identifier
 
-<table>
-<tr>
-<td width="50%">
-
-<strong>_source_file</strong><br>
-Original source file path.
-
-</td>
-<td width="50%">
-
-<strong>_ingestion_timestamp</strong><br>
-Data ingestion timestamp.
-
-</td>
-</tr>
-<tr>
-<td>
-
-<strong>_batch_id</strong><br>
-Unique ingestion batch identifier.
-
-</td>
-<td>
-
-<strong>_source_system</strong><br>
-Source system identifier.
-
-</td>
-</tr>
-</table>
+These metadata columns provide source traceability, ingestion auditing, and batch-level tracking.
 
 ⸻
 
-7. Silver Layer – Data Cleansing
+🥈 Silver Layer – Data Cleansing
 
 Transforms raw Bronze datasets into standardized and structured Silver tables.
 
-Implementation Includes
+Implementation Includes:
 
 * Data type conversions.
 * Duplicate record removal.
@@ -253,7 +239,7 @@ deliveries	Standardized delivery information
 
 ⸻
 
-8. Gold Layer – Business Aggregations
+🥇 Gold Layer – Business Aggregations
 
 Creates four business-ready aggregate tables for retail analytics.
 
@@ -301,7 +287,7 @@ Business Aggregation Details
 
 ⸻
 
-9. Dimensional Modeling
+⭐ Dimensional Modeling
 
 Implements a Kimball-style Star Schema to support analytical reporting and business intelligence.
 
@@ -331,7 +317,9 @@ Dimensional Modeling Features
 
 ⸻
 
-10. Notebook Execution Sequence
+📓 Notebook Execution Sequence
+
+The project is organized into six notebooks.
 
 Notebook	Description
 00_environment_setup	Catalog, schemas, and volume setup
@@ -347,7 +335,7 @@ Execute the remaining notebooks sequentially.
 
 ⸻
 
-11. Project Results
+📊 Project Results
 
 Bronze Layer
 
@@ -361,8 +349,6 @@ Order Items	24,966
 Payments	10,000
 Deliveries	10,000
 Total	46,471
-
-The customer dataset contains five deliberately introduced duplicate records.
 
 Silver Layer
 
@@ -410,7 +396,7 @@ fact_payments	Payment transactions
 
 ⸻
 
-12. Business Use Cases
+📈 Business Use Cases
 
 The platform supports common retail and e-commerce analytical requirements.
 
@@ -424,7 +410,7 @@ Logistics Analytics	Monitor delivery performance
 
 ⸻
 
-13. Documentation
+📚 Documentation
 
 Detailed project documentation:
 
@@ -435,7 +421,7 @@ data_dictionary.md	Table definitions and column descriptions
 
 ⸻
 
-14. Repository Structure
+🗂️ Repository Structure
 
 retail-ecommerce-databricks-lakehouse/
 │
@@ -469,7 +455,7 @@ retail-ecommerce-databricks-lakehouse/
 
 ⸻
 
-15. Setup and Execution
+🚀 Setup and Execution
 
 Prerequisites
 
@@ -506,7 +492,7 @@ retail_lakehouse.bronze.raw_data
 
 ⸻
 
-16. Current Limitations
+⚠️ Current Limitations
 
 * Uses synthetic retail datasets.
 * Raw data ingestion uses CSV files.
@@ -521,7 +507,7 @@ retail_lakehouse.bronze.raw_data
 
 ⸻
 
-17. Future Enhancements
+🔮 Future Enhancements
 
 * Implement Auto Loader for scalable data ingestion.
 * Introduce incremental processing using Delta Lake MERGE.
@@ -535,7 +521,7 @@ retail_lakehouse.bronze.raw_data
 
 ⸻
 
-18. Project Information
+👨‍💻 Project Information
 
 Attribute	Details
 Project	Retail & E-Commerce Databricks Lakehouse
