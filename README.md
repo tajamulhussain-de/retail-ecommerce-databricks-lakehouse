@@ -1,4 +1,4 @@
-#🛒 Retail & E-Commerce Databricks Lakehouse
+# 🛒 Retail & E-Commerce Databricks Lakehouse
 
 ## End-to-End Retail Data Engineering Platform
 
