@@ -400,11 +400,11 @@ delivery_performance	Delivery performance analytics
 
 Dimension Tables
 
-Dimension Table	Description
-dim_customer	Customer dimension
-dim_product	Product dimension
-dim_date	Date dimension
-dim_payment	Payment dimension
+Dimension         Table	Description
+* dim_customer	  Customer dimension
+* dim_product	    Product dimension
+* dim_date	      Date dimension
+* dim_payment	    Payment dimension
 
 Fact Tables
 
