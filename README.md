@@ -341,14 +341,14 @@ The Silver layer applies deduplication, data standardization, type conversion, a
 
 Expected Processing Results:
 
-Dataset	Bronze Records	Silver Records
-Customers	1,005	1,000
-Products	500	495
-Orders	10,000	10,000
-Order Items	24,966	24,966
-Payments	10,000	10,000
-Deliveries	10,000	10,000
-Total	46,471	46,461
+`Dataset	Bronze Records	Silver Records
+`Customers	1,005	1,000
+`Products	500	495
+`Orders	10,000	10,000
+`Order Items	24,966	24,966
+`Payments	10,000	10,000
+`Deliveries	10,000	10,000
+`Total	46,471	46,461
 
 The record differences reflect duplicate customer removal and filtering of products with invalid prices.
 
@@ -359,25 +359,25 @@ The Gold layer provides four business aggregation tables and a dimensional model
 Business Aggregation Tables
 
 Gold Table	Description
-customer_purchase_summary	Customer-level purchase analytics
-product_sales_summary	Product-level sales analytics
-monthly_sales_summary	Monthly revenue and order trends
-delivery_performance	Delivery performance analytics
+`customer_purchase_summary	Customer-level purchase analytics
+`product_sales_summary	Product-level sales analytics
+`monthly_sales_summary	Monthly revenue and order trends
+`delivery_performance	Delivery performance analytics
 
 Dimension Tables
 
 Dimension Table	Description
-dim_customer	Customer dimension
-dim_product	Product dimension
-dim_date	Date dimension
-dim_payment	Payment dimension
+`dim_customer	Customer dimension
+`dim_product	Product dimension
+`dim_date	Date dimension
+`dim_payment	Payment dimension
 
 Fact Tables
 
-Fact Table	Description
-fact_orders	Order transactions
-fact_order_items	Order item transactions
-fact_payments	Payment transactions
+`Fact Table	Description
+`fact_orders	Order transactions
+`fact_order_items	Order item transactions
+`fact_payments	Payment transactions
 
 ⸻
 
@@ -386,22 +386,22 @@ Business Use Cases
 The platform supports common retail and e-commerce analytical requirements.
 
 Business Area	Analytical Use Case
-Customer Analytics	Identify high-value customers
-Sales Analytics	Analyze revenue and order trends
-Product Analytics	Identify top-performing products
-Revenue Analytics	Understand monthly sales performance
-Payment Analytics	Analyze payment methods and statuses
-Logistics Analytics	Monitor delivery performance
+`Customer Analytics	Identify high-value customers
+`Sales Analytics	Analyze revenue and order trends
+`Product Analytics	Identify top-performing products
+`Revenue Analytics	Understand monthly sales performance
+`Payment Analytics	Analyze payment methods and statuses
+`Logistics Analytics	Monitor delivery performance
 ⸻
 
 ## Documentation
 
 Detailed project documentation:
 
-Document	Description
-Architecture Documentation	Platform architecture and processing layers
-Business Requirements	Business objectives and requirements
-Data Dictionary	Table definitions and column descriptions
+`Document	Description
+`Architecture Documentation	Platform architecture and processing layers
+`Business Requirements	Business objectives and requirements
+`Data Dictionary	Table definitions and column descriptions
 
 ⸻
 
