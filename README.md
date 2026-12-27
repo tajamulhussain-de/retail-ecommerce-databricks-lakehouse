@@ -523,16 +523,15 @@ retail_lakehouse.bronze.raw_data
 
 👨‍💻 Project Information
 
-Attribute	Details
-Project	Retail & E-Commerce Databricks Lakehouse
-Domain	Retail & E-Commerce
-Architecture	Medallion Architecture (Bronze, Silver, Gold)
-Platform	Databricks Free Edition
-Language	Python / PySpark
-Storage	Delta Lake
-Governance	Unity Catalog
-Data Modeling	Kimball Star Schema
-Author	Tajamul Hussain
+* Project: Retail & E-Commerce Databricks Lakehouse
+* Domain: Retail & E-Commerce
+* Architecture: Medallion Architecture (Bronze, Silver, Gold)
+* Platform: Databricks Free Edition
+* Language: Python / PySpark
+* Storage: Delta Lake
+* Governance: Unity Catalog
+* Data Modeling: Kimball Star Schema
+* Author: Tajamul Hussain
 
 ⸻
 
