@@ -270,11 +270,10 @@ Creates four business-ready aggregate tables for retail analytics.
 
 ## Gold Business Aggregations
 
-Gold Table	Business Purpose
-customer_purchase_summary	Customer spending and purchase behavior
-product_sales_summary	Product-level sales and revenue analysis
-monthly_sales_summary	Monthly sales and order trends
-delivery_performance	Delivery performance by shipping provider and status
+- **customer_purchase_summary:** Customer spending and purchase behavior.
+- **product_sales_summary:** Product-level sales and revenue analysis.
+- **monthly_sales_summary:** Monthly sales and order trends.
+- **delivery_performance:** Delivery performance by shipping provider and status.
 
 ## Business Aggregation Details
 
@@ -344,19 +343,20 @@ fact_payments	One row per payment	Payment transaction information
 
 ## 📓 Notebook Execution Sequence
 
-The project is organized into six notebooks.
+The project is organized into six notebooks:
 
-Notebook	Description
-00_environment_setup	Catalog, schemas, and volume setup
-01_generate_sample_data	Generate synthetic retail datasets
-02_bronze_ingestion	Ingest source data into Bronze
-03_silver_cleansing	Cleanse and standardize Silver data
-04_gold_aggregations	Build Gold business aggregations
-05_gold_star_schema	Create dimensional model
+1. 00_environment_setup – Set up the catalog, schemas, and volume.
+2. 01_generate_sample_data – Generate synthetic retail datasets.
+3. 02_bronze_ingestion – Ingest source data into the Bronze layer.
+4. 03_silver_cleansing – Cleanse and standardize Silver data.
+5. 04_gold_aggregations – Build Gold business aggregations.
+6. 05_gold_star_schema – Create the dimensional model.
 
-Execution Note: Run 01_generate_sample_data separately to generate the raw CSV datasets before executing Bronze ingestion.
+Execution Notes:
 
-Execute the remaining notebooks sequentially.
+* Run 00_environment_setup first to create the required Databricks environment.
+* Run 01_generate_sample_data separately to generate the raw CSV datasets.
+* Execute the remaining notebooks sequentially, from Bronze ingestion through Gold modeling.
 
 ⸻
 
