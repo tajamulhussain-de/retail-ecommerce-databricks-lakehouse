@@ -198,13 +198,32 @@ Implementation Includes:
 * Source system identification.
 * Reusable ingestion function.
 
-Bronze Metadata Columns
+### Bronze Metadata Columns
 
-Metadata Column	Description
-_source_file	Original source file path
-_ingestion_timestamp	Data ingestion timestamp
-_batch_id	Unique ingestion batch identifier
-_source_system	Source system identifier
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>_source_file</h4>
+      Original source file path.
+    </td>
+    <td width="50%" valign="top">
+      <h4>_ingestion_timestamp</h4>
+      Data ingestion timestamp.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>_batch_id</h4>
+      Unique ingestion batch identifier.
+    </td>
+    <td width="50%" valign="top">
+      <h4>_source_system</h4>
+      Source system identifier.
+    </td>
+  </tr>
+</table>
+
+**Purpose:** These metadata columns provide source traceability, ingestion auditing, and batch-level tracking.
 
 These metadata columns provide source traceability, ingestion auditing, and batch-level tracking.
 
