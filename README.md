@@ -235,7 +235,7 @@ These metadata columns provide source traceability, ingestion auditing, and batc
 
 ⸻
 
-🥈 Silver Layer – Data Cleansing
+## 🥈 Silver Layer – Data Cleansing
 
 Transforms raw Bronze datasets into standardized and structured Silver tables.
 
