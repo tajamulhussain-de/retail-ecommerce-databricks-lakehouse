@@ -89,7 +89,7 @@ The platform uses a layered architecture to separate raw data ingestion, data cl
 </p>
 
 High-Level Architecture
-
+```mermaid
 flowchart LR
     A["Retail Source Data<br/>Customers | Products | Orders<br/>Order Items | Payments | Deliveries"]
     B["Raw CSV Datasets"]
@@ -118,7 +118,7 @@ flowchart LR
     class E,F gold
     class G analytics
     class H platform
-
+```
 Architecture Layers
 
 Layer	Responsibility	Storage
