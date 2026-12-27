@@ -84,7 +84,7 @@ The platform uses a layered architecture to separate raw data ingestion, data cl
 
 ## High-Level Architecture
 
-```
+```mermaid
 flowchart TB
     A["Retail Source Data<br/>Customers | Products | Orders<br/>Order Items | Payments | Deliveries"]
     A --> B["Raw CSV Datasets"]
@@ -219,11 +219,14 @@ deliveries	Standardized delivery information
 
 Creates four business-ready aggregate tables for retail analytics.
 
-Gold Table	Business Purpose
-customer_purchase_summary	Customer spending and purchase behavior
-product_sales_summary	Product-level sales and revenue analysis
-monthly_sales_summary	Monthly sales and order trends
-delivery_performance	Delivery performance by shipping provider and status
+## Gold Business Aggregations
+
+| Gold Table | Business Purpose |
+|---|---|
+| `customer_purchase_summary` | Customer spending and purchase behavior |
+| `product_sales_summary` | Product-level sales and revenue analysis |
+| `monthly_sales_summary` | Monthly sales and order trends |
+| `delivery_performance` | Delivery performance by shipping provider and status |
 
 ## Business Aggregations
 
