@@ -317,18 +317,22 @@ Implements a Kimball-style Star Schema to support analytical reporting and busin
 
 ## Dimension Tables
 
-Dimension Table	Description
-dim_customer	Customer attributes
-dim_product	Product and category attributes
-dim_date	Calendar and date attributes
-dim_payment	Payment method attributes
+* dim_customer: Customer attributes.
+* dim_product: Product and category attributes.
+* dim_date: Calendar and date attributes.
+* dim_payment: Payment method attributes.
 
 ## Fact Tables
 
-Fact Table	Grain	Description
-fact_orders	One row per order	Order-level transactional information
-fact_order_items	One row per order item	Product-level sales information
-fact_payments	One row per payment	Payment transaction information
+* fact_orders
+    * Grain: One row per order.
+    * Description: Order-level transactional information.
+* fact_order_items
+    * Grain: One row per order item.
+    * Description: Product-level sales information.
+* fact_payments
+    * Grain: One row per payment.
+    * Description: Payment transaction information.
 
 ## Dimensional Modeling Features
 
