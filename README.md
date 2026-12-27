@@ -214,7 +214,7 @@ Transforms raw Bronze datasets into standardized and structured Silver tables.
 * Payment method standardization.
 * Derived order item amount calculation.
 
-Silver Tables
+Silver Layer – Tables
 
 Silver Table	Description
 customers	Cleansed customer information
@@ -224,86 +224,85 @@ order_items	Standardized order line items
 payments	Cleansed payment transactions
 deliveries	Standardized delivery information
 
-3. Gold Layer – Business Transformations
+Gold Layer – Business Transformations
 
 Creates four business-ready aggregate tables for retail analytics.
 
-## Gold Business Aggregations
+Gold Business Aggregations
 
-| Gold Table | Business Purpose |
-|---|---|
-| `customer_purchase_summary` | Customer spending and purchase behavior |
-| `product_sales_summary` | Product-level sales and revenue analysis |
-| `monthly_sales_summary` | Monthly sales and order trends |
-| `delivery_performance` | Delivery performance by shipping provider and status |
+Gold Table	Business Purpose
+customer_purchase_summary	Customer spending and purchase behavior
+product_sales_summary	Product-level sales and revenue analysis
+monthly_sales_summary	Monthly sales and order trends
+delivery_performance	Delivery performance by shipping provider and status
 
-## Business Aggregations
+Business Aggregation Details
 
-Customer Purchase Summary
+1. Customer Purchase Summary
 
-* Total orders per customer.
-* Total customer spending.
-* Average order value.
-* First and last order dates.
+* Total orders per customer
+* Total customer spending
+* Average order value
+* First and last order dates
 
-Product Sales Summary
+2. Product Sales Summary
 
-* Total units sold.
-* Total sales revenue.
-* Number of orders.
-* Average selling price.
-* Product category and brand.
+* Total units sold
+* Total sales revenue
+* Number of orders
+* Average selling price
+* Product category and brand
 
-Monthly Sales Summary
+3. Monthly Sales Summary
 
-* Monthly order count.
-* Total revenue.
-* Average order value.
-* Completed orders.
-* Cancelled orders.
-* Returned orders.
+* Monthly order count
+* Total revenue
+* Average order value
+* Completed orders
+* Cancelled orders
+* Returned orders
 
-Delivery Performance
+4. Delivery Performance
 
-* Total deliveries.
-* Delivery status.
-* Average delivery time.
-* Minimum and maximum delivery time.
-* Shipping provider performance.
+* Total deliveries
+* Delivery status
+* Average delivery time
+* Minimum and maximum delivery time
+* Shipping provider performance
 
 ⸻
 
-## Dimensional Modeling
+Dimensional Modeling
 
 Implements a Kimball-style Star Schema to support analytical reporting and business intelligence.
 
-## Dimension Tables
+Dimension Tables
 
-Dimension	Description
+Dimension Table	Description
 dim_customer	Customer attributes
 dim_product	Product and category attributes
 dim_date	Calendar and date attributes
 dim_payment	Payment method attributes
 
-## Fact Tables
+Fact Tables
 
-Fact	Grain	Description
+Fact Table	Grain	Description
 fact_orders	One row per order	Order-level transactional information
 fact_order_items	One row per order item	Product-level sales information
 fact_payments	One row per payment	Payment transaction information
 
-## Dimensional Modeling Features
+Dimensional Modeling Features
 
-* Surrogate key generation.
-* Business key preservation.
-* Fact-to-dimension relationships.
-* Defined fact table grain.
-* Date dimension attributes.
-* Delta Lake-based dimensional storage.
+* Surrogate key generation
+* Business key preservation
+* Fact-to-dimension relationships
+* Defined fact table grain
+* Date dimension attributes
+* Delta Lake-based dimensional storage
 
 ⸻
 
-## Notebook Execution Sequence
+Notebook Execution Sequence
 
 Notebook	Description
 00_environment_setup	Catalog, schemas and volume setup
@@ -319,9 +318,9 @@ Execute the remaining notebooks sequentially.
 
 ⸻
 
-## Project Results
+Project Results
 
-## Bronze Layer
+Bronze Layer
 
 Successfully ingested six retail datasets into Bronze Delta tables.
 
@@ -336,11 +335,11 @@ Total	46,471
 
 The customer dataset contains five deliberately introduced duplicate records.
 
-## Silver Layer
+Silver Layer
 
 The Silver layer applies deduplication, data standardization, type conversion, and business cleansing rules.
 
-Expected processing results:
+Expected Processing Results:
 
 Dataset	Bronze Records	Silver Records
 Customers	1,005	1,000
@@ -353,36 +352,36 @@ Total	46,471	46,461
 
 The record differences reflect duplicate customer removal and filtering of products with invalid prices.
 
-## Gold Layer
+Gold Layer
 
 The Gold layer provides four business aggregation tables and a dimensional model.
 
-## Business Aggregation Tables
+Business Aggregation Tables
 
-Table	Description
+Gold Table	Description
 customer_purchase_summary	Customer-level purchase analytics
 product_sales_summary	Product-level sales analytics
 monthly_sales_summary	Monthly revenue and order trends
 delivery_performance	Delivery performance analytics
 
-## Dimensional Tables
+Dimension Tables
 
-Table	Description
+Dimension Table	Description
 dim_customer	Customer dimension
 dim_product	Product dimension
 dim_date	Date dimension
 dim_payment	Payment dimension
 
-## Fact Tables
+Fact Tables
 
-Table	Description
+Fact Table	Description
 fact_orders	Order transactions
 fact_order_items	Order item transactions
 fact_payments	Payment transactions
 
 ⸻
 
-## Business Use Cases
+Business Use Cases
 
 The platform supports common retail and e-commerce analytical requirements.
 
@@ -393,7 +392,6 @@ Product Analytics	Identify top-performing products
 Revenue Analytics	Understand monthly sales performance
 Payment Analytics	Analyze payment methods and statuses
 Logistics Analytics	Monitor delivery performance
-
 ⸻
 
 ## Documentation
