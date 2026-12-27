@@ -119,12 +119,19 @@ flowchart LR
     class G analytics
     class H platform
 ```
-## Architecture Layers
+## 🏗️ Medallion Architecture
 
-Layer	Responsibility	Storage
-Bronze	Raw data ingestion and ingestion metadata	Delta Tables
-Silver	Data cleansing, standardization, and transformations	Delta Tables
-Gold	Business aggregations and dimensional models	Delta Tables
+**Bronze Layer**
+- **Responsibility:** Raw data ingestion and ingestion metadata.
+- **Storage:** Delta Tables.
+
+**Silver Layer**
+- **Responsibility:** Data cleansing, standardization, and transformations.
+- **Storage:** Delta Tables.
+
+**Gold Layer**
+- **Responsibility:** Business aggregations and dimensional models.
+- **Storage:** Delta Tables.
 
 ⸻
 
