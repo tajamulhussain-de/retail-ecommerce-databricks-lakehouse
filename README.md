@@ -88,30 +88,44 @@ The platform uses a layered architecture to separate raw data ingestion, data cl
        width="100%">
 </p>
 
-High-Level Architecture
+## 🏗️ Retail Lakehouse Architecture
+
 ```mermaid
 flowchart LR
+
     A["Retail Source Data<br/>Customers | Products | Orders<br/>Order Items | Payments | Deliveries"]
+
     B["Raw CSV Datasets"]
+
     C["Bronze Layer<br/>Raw Delta Tables"]
+
     D["Silver Layer<br/>Cleansed Delta Tables"]
+
     E["Gold Layer<br/>Business Aggregations"]
+
     F["Gold Layer<br/>Kimball Star Schema"]
+
     G["Business Analytics<br/>& Reporting"]
+
     H["Unity Catalog<br/>Data Governance"]
+
     A --> B --> C --> D
+
     D --> E --> G
     D --> F --> G
+
     H -.-> C
     H -.-> D
     H -.-> E
     H -.-> F
+
     classDef source fill:#eaf2f8,stroke:#2874a6,color:#154360
     classDef bronze fill:#fdebd0,stroke:#ca6f1e,color:#784212
     classDef silver fill:#e5e7e9,stroke:#717d7e,color:#273746
     classDef gold fill:#fcf3cf,stroke:#b7950b,color:#7d6608
     classDef analytics fill:#e8f8f5,stroke:#148f77,color:#0e6251
     classDef platform fill:#ebdef0,stroke:#884ea0,color:#512e5f
+
     class A,B source
     class C bronze
     class D silver
@@ -119,6 +133,7 @@ flowchart LR
     class G analytics
     class H platform
 ```
+
 ## 🏗️ Medallion Architecture
 
 **Bronze Layer**
